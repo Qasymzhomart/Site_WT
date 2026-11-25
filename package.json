@@ -1,0 +1,12 @@
+{
+  "name": "spektr-science-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ранний прототип платформы краудфандинга научных исследований",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check app.js && node --check server.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Спектр — черновой прототип платформы поддержки научных исследований. Найдите проект, который меняет ваше представление о мире.">
+  <meta name="theme-color" content="#182b33">
+  <title>Спектр — у каждого открытия есть вы</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 14 5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v7L4 20h16l-6-10V3M7 15h10"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21V11M12 15C3 15 3 10 3 7c5 0 9 2 9 8Zm0-4c0-6 4-8 9-8 0 5-3 8-9 8Z"/></symbol>
+  </svg>
+  <a class="skip-link" href="#projects">Перейти к проектам</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Спектр — главная"><span class="brand-mark">✳</span> спектр<span class="brand-period">.</span></a>
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a class="active" href="#projects">Исследовать проекты</a>
+        <a href="#how-it-works">Как это работает</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button saved-toggle" id="saved-toggle" type="button" aria-label="Показать избранное" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg><span id="saved-count" class="saved-count" hidden>0</span></button>
+        <button class="button button-outline header-create" data-open-draft>Запустить проект <svg class="icon"><use href="#i-up-right"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> КРАУДФАНДИНГ ДЛЯ НАУКИ</p>
+        <h1 id="hero-title">У каждого<br>открытия<br>есть <span class="word-you">вы<svg viewBox="0 0 150 15" aria-hidden="true"><path d="M3 10Q70 0 145 7"/></svg></span><span class="hero-period">.</span></h1>
+        <p class="hero-description">Поддерживайте исследования, в которые верите.<br class="desktop-break"> И помогайте учёным задавать большие вопросы.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#projects">Найти свой проект <svg class="icon"><use href="#i-arrow"/></svg></a><a class="text-link" href="#how-it-works">Как это работает <span class="circle-play" aria-hidden="true">▶</span></a></div>
+        <div class="hero-footnote"><span class="small-orbit" aria-hidden="true">✳</span><p>Большая наука начинается<br><strong>с маленького вклада.</strong></p></div>
+      </div>
+      <button class="hero-feature" data-project="ocean" aria-label="Открыть проект: Невидимая жизнь океана">
+        <img src="assets/plankton.png" alt="Художественная визуализация светящегося синего планктона" fetchpriority="high" width="1536" height="1024">
+        <span class="feature-topline"><span class="label label-lime"><span class="status-dot"></span> В ФОКУСЕ</span><span class="feature-index">01 — 03</span></span>
+        <span class="feature-caption"><span class="feature-category">БИОЛОГИЯ · ДЕМОПРОЕКТ</span><span class="feature-title">Маленькие организмы.<br>Большие ответы.</span><span class="feature-bottom"><span>Открываем невидимую жизнь океана</span><span class="round-arrow"><svg class="icon"><use href="#i-up-right"/></svg></span></span></span>
+        <span class="image-cross cross-one" aria-hidden="true">+</span><span class="image-cross cross-two" aria-hidden="true">+</span>
+      </button>
+    </section>
+
+    <div class="container principles" aria-label="Принципы платформы">
+      <p><svg class="icon"><use href="#i-flask"/></svg> Научный подход</p><span class="principle-divider"></span>
+      <p><svg class="icon"><use href="#i-globe"/></svg> Открытые результаты</p><span class="principle-divider"></span>
+      <p><svg class="icon"><use href="#i-sprout"/></svg> Вклад в будущее</p>
+      <span class="prototype-label">КОНЦЕПТ / V0.1</span>
+    </div>
+
+    <section class="container projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading"><div><p class="eyebrow muted">ЛЮБОПЫТСТВО ОБЪЕДИНЯЕТ</p><h2 id="projects-title">Наука, частью которой<br class="mobile-break"> можно стать<span class="lime-period">.</span></h2></div><span class="project-counter" id="project-count" aria-live="polite">03 проекта</span></div>
+      <div class="catalog-controls">
+        <div class="filters" role="group" aria-label="Область науки">
+          <button class="filter is-active" data-filter="all" aria-pressed="true">Все проекты <span>03</span></button>
+          <button class="filter" data-filter="biology" aria-pressed="false">Биология</button>
+          <button class="filter" data-filter="space" aria-pressed="false">Космос</button>
+          <button class="filter" data-filter="ecology" aria-pressed="false">Экология</button>
+        </div>
+        <label class="search-field"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Что вам интересно?" aria-label="Поиск научных проектов"></label>
+      </div>
+      <div class="saved-banner" id="saved-banner" hidden><span>Ваши избранные проекты</span><button class="text-link" id="reset-saved">Показать все <span aria-hidden="true">×</span></button></div>
+      <div class="project-grid" id="project-grid"></div>
+      <div class="empty-state" id="empty-state" hidden><svg class="icon"><use href="#i-search"/></svg><h3>Пока ничего не найдено</h3><p>Попробуйте другой запрос или выберите все области науки.</p><button class="button button-outline" id="reset-filters">Сбросить фильтры</button></div>
+      <p class="catalog-note">Учебные примеры: команды, суммы и сроки вымышлены. Настоящие исследования появятся позже.</p>
+    </section>
+
+    <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container how-inner"><div class="how-intro"><p class="eyebrow muted">ОТ ЛЮБОПЫТСТВА К ОТКРЫТИЯМ</p><h2 id="how-title">Вам не нужна<br>учёная степень.<br><span>Только интерес.</span></h2><p>Помочь науке двигаться вперёд проще,<br>чем кажется.</p></div><ol class="steps"><li><span class="step-number">01</span><div><h3>Найдите свой вопрос</h3><p>Океаны, далёкие планеты или мир растений — выберите то, что хочется понять.</p></div><svg class="icon"><use href="#i-up-right"/></svg></li><li><span class="step-number">02</span><div><h3>Поддержите исследование</h3><p>Изучите гипотезу, план и бюджет. В будущей версии можно будет внести свой вклад.</p></div></li><li><span class="step-number">03</span><div><h3>Следите за открытиями</h3><p>Команды будут делиться ходом работы, данными и результатами — даже неожиданными.</p></div></li></ol></div>
+    </section>
+
+    <section class="container researcher-section"><div><span class="eyebrow">ДЛЯ ТЕХ, КТО ЗАДАЁТ ВОПРОСЫ</span><h2>Есть гипотеза?<br>Найдём тех, кто в неё поверит.</h2><p>Начните с описания идеи. Большие открытия тоже когда-то были черновиками.</p><button class="button button-dark" data-open-draft>Создать черновик проекта <svg class="icon"><use href="#i-arrow"/></svg></button></div><div class="research-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><span class="orbit-center">?</span><span class="orbit-dot"></span><span class="art-coordinate">IDEA → DISCOVERY</span></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark">✳</span> спектр<span class="brand-period">.</span></a><p>Будущее — предмет общего интереса.</p><span>Ранний прототип · 2026</span></div><div class="container footer-bottom"><span>Приём платежей и публикация проектов ещё не подключены.</span><a href="https://github.com/Qasymzhomart/Site_WT" target="_blank" rel="noopener noreferrer">Проект на GitHub ↗</a></div></footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="detail-title"><div id="project-detail"></div></dialog>
+
+  <dialog class="draft-dialog" id="draft-dialog" aria-labelledby="draft-title">
+    <button class="icon-button close-dialog" data-close aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button>
+    <p class="eyebrow muted">ПЕРВЫЙ ШАГ К ОТКРЫТИЮ</p><h2 id="draft-title">Всё начинается с идеи.</h2><p class="dialog-intro">Сохраните черновик на этом устройстве. Публикация и модерация появятся в следующих версиях.</p>
+    <form id="draft-form"><label>Название исследования<input name="title" required minlength="5" maxlength="100" placeholder="Какой вопрос вы хотите исследовать?"></label><div class="form-row"><label>Область науки<select name="category"><option value="biology">Биология</option><option value="space">Космос</option><option value="ecology">Экология</option><option value="other">Другая область</option></select></label><label>Цель сбора, ₽<input name="goal" type="number" required min="1000" max="100000000" step="1000" placeholder="500000"></label></div><label>Кратко об идее<textarea name="description" required minlength="20" maxlength="1500" rows="4" placeholder="Что вы хотите узнать и почему это важно?"></textarea></label><button class="button button-dark full-width" type="submit">Сохранить черновик <svg class="icon"><use href="#i-arrow"/></svg></button><p class="form-note">Данные сохраняются только в вашем браузере.</p></form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
