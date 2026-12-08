@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#182b33">
   <title>Спектр — ғылымға бірге үлес қосайық</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=0.3">
-  <script defer src="lang.js?v=0.3"></script>
+  <link rel="stylesheet" href="styles.css?v=0.4">
+  <script defer src="lang.js?v=0.4"></script>
   <script defer src="catalog.js?v=0.3"></script>
-  <script defer src="app.js?v=0.3"></script>
+  <script defer src="app.js?v=0.4"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -35,7 +35,8 @@
     </div>
     <div class="header-actions">
       <button class="icon-button saved-toggle" id="saved-toggle" type="button" aria-label="Таңдаулы жобалар" data-label="savedButton" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span id="saved-count" class="saved-count" hidden>0</span></button>
-      <button class="button button-outline header-create" data-open-draft><span data-i18n="myDraft">Нобайым</span></button>
+      <button class="button button-outline header-create" data-open-draft aria-label="Нобайым" data-label="myDraft"><svg class="icon draft-pencil" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16.5 16.5 4 20 7.5 7.5 20 3 21zM14.5 6l3.5 3.5"/></svg><span data-i18n="myDraft">Нобайым</span></button>
+      <button id="account-open" class="button button-dark account-open" type="button" aria-haspopup="dialog" aria-controls="account-dialog"><span data-i18n="register">Тіркелу</span></button>
     </div>
   </div></header>
   <main>
@@ -78,10 +79,35 @@
     </section>
   </main>
   <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#" aria-label="Спектр — басты бет" data-label="home"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-name">спектр</span><span class="brand-period">.</span></a><p><span data-i18n="footerNote">Оқу жобасы. Сайт төлем қабылдамайды.</span></p><a href="https://github.com/Qasymzhomart/Site_WT"><span data-i18n="repo">GitHub-тағы жоба</span></a></div></footer>
+  <dialog class="draft-dialog account-dialog" id="account-dialog" aria-labelledby="account-title">
+    <button class="icon-button close-dialog" type="button" data-close aria-label="Жабу" data-label="close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 id="account-title" tabindex="-1">Тіркелу</h2>
+    <div id="account-panel">
+      <p class="dialog-intro" data-i18n="deviceProfile">Бұл браузердегі оқу профилі. Осы браузерді пайдаланатын кез келген адам профильді аты бойынша аша алады.</p>
+      <div id="account-guest">
+        <form id="profile-select" hidden>
+          <label for="profile-list" data-i18n="savedProfiles">Сақталған профильдер</label>
+          <select id="profile-list"></select>
+          <button class="button button-dark" type="submit" data-i18n="signIn">Кіру</button>
+        </form>
+        <form id="profile-create" novalidate>
+          <label for="profile-name" data-i18n="profileName">Атыңыз немесе бүркеншік атыңыз</label>
+          <input id="profile-name" type="text" minlength="2" maxlength="40" autocomplete="off" required aria-describedby="account-message">
+          <button class="button button-outline" type="submit" data-i18n="createProfile">Профиль жасау</button>
+        </form>
+      </div>
+      <div id="account-current" hidden>
+        <p class="account-identity" id="profile-identity"></p>
+        <p class="dialog-intro" data-i18n="profileData">Таңдаулы жобаларыңыз бен нобайыңыз осы профильде сақталады.</p>
+        <button class="button button-outline" type="button" id="profile-logout" data-i18n="signOut">Шығу</button>
+      </div>
+    </div>
+    <p id="account-message" role="status" aria-live="polite" hidden></p>
+  </dialog>
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="detail-title"><div id="project-detail"></div></dialog>
   <dialog class="draft-dialog" id="draft-dialog" aria-labelledby="draft-title">
     <button class="icon-button close-dialog" data-close aria-label="Жабу" data-label="close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-    <h2 id="draft-title"><span data-i18n="draftTitle">Зерттеу нобайы</span></h2><p class="dialog-intro"><span data-i18n="draftLocal">Нобай осы браузерде сақталады. Оны тек сіз көресіз.</span></p>
+    <h2 id="draft-title"><span data-i18n="draftTitle">Зерттеу нобайы</span></h2><p class="dialog-intro"><span data-i18n="draftLocal">Нобай осы браузерде сақталады. Оған сол профильден немесе нобай жасалған қонақ режимінен оралуға болады.</span></p>
     <form id="draft-form" novalidate>
       <label><span data-i18n="titleLabel">Зерттеу атауы</span><input name="title" required minlength="5" maxlength="100" placeholder="Қандай сұрақты зерттегіңіз келеді?" data-placeholder="titleHint"></label>
       <label><span data-i18n="field">Ғылым саласы</span><select name="category"></select></label>

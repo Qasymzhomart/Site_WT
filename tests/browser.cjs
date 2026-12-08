@@ -4,6 +4,74 @@ const { once } = require('node:events');
 const path = require('node:path');
 const { chromium } = require('playwright');
 
+async function checkProfiles(page) {
+  const open = page.locator('#account-open');
+  const dialog = page.locator('#account-dialog');
+  const name = dialog.locator('#profile-name');
+  const create = dialog.locator('#profile-create button');
+  const message = dialog.locator('#account-message');
+  const list = dialog.locator('#profile-list');
+  const close = () => dialog.locator('[data-close]').click();
+  const guestDraft = await page.evaluate(() => localStorage.getItem('spektr:draft'));
+  const draftButton = page.locator('.header-create');
+  const draft = page.locator('#draft-form');
+  const bookmark = page.locator('[data-favorite="sorting"]');
+  await open.click();
+  await create.click();
+  assert.ok(await message.isVisible());
+  assert.equal(await name.evaluate(el => document.activeElement === el), true);
+  // The public-site run uses a disposable browser context with local test data.
+  const nickname = 'Дана <А>';
+  await name.fill(nickname);
+  await create.click();
+  assert.equal(await dialog.locator('#profile-identity').textContent(), nickname);
+  await close();
+  assert.equal(await bookmark.getAttribute('aria-pressed'), 'false');
+  await bookmark.click();
+  await draftButton.click();
+  assert.equal(await draft.locator('[name="title"]').inputValue(), '');
+  await draft.locator('[name="title"]').fill('Дананың жобасы');
+  await draft.locator('[name="goal"]').fill('1200');
+  await draft.locator('[name="description"]').fill('Қалалық саябақтағы ағаштардың жағдайын зерттейміз.');
+  await draft.locator('[type="submit"]').click();
+  await draft.waitFor({state:'hidden'});
+  await page.reload();
+  await open.click();
+  assert.equal(await dialog.locator('#profile-identity').textContent(), nickname);
+  await dialog.locator('#profile-logout').click();
+  await close();
+  assert.equal(await page.evaluate(() => localStorage.getItem('spektr:draft')), guestDraft);
+  assert.equal(await bookmark.getAttribute('aria-pressed'), 'true');
+  await open.click();
+  await name.fill('  дАНА   <а> ');
+  await create.click();
+  assert.equal(await list.locator('option').count(), 1);
+  assert.ok(await message.isVisible());
+  await name.fill('Екінші адам');
+  await create.click();
+  await close();
+  assert.equal(await bookmark.getAttribute('aria-pressed'), 'false');
+  await draftButton.click();
+  assert.equal(await draft.locator('[name="title"]').inputValue(), '');
+  await page.keyboard.press('Escape');
+  await open.click();
+  await dialog.locator('#profile-logout').click();
+  await list.selectOption({label:nickname});
+  await dialog.locator('#profile-select button').click();
+  await close();
+  assert.equal(await bookmark.getAttribute('aria-pressed'), 'true');
+  await draftButton.click();
+  assert.equal(await draft.locator('[name="title"]').inputValue(), 'Дананың жобасы');
+  await page.keyboard.press('Escape');
+  await page.locator('#language').selectOption('en');
+  await open.click();
+  assert.equal(await dialog.locator('h2').textContent(), 'Profile');
+  assert.equal(await dialog.locator('#profile-logout').textContent(), 'Sign out');
+  await dialog.locator('#profile-logout').click();
+  await close();
+  await page.locator('#language').selectOption('kk');
+}
+
 async function checkViewport(page, width, url) {
   const ids = ['ocean','space','forest','river','strata','pendulum','crystal','polygon','solar','words','pottery','sunshine','echo','ridge','sorting'];
   const quotes = {KZT:1,USD:458.59,EUR:498.35,RUB:5.52,GBP:596.08,CNY:68.81,KGS:5.24,UZS:3.8/100,TRY:8.99,JPY:2.86,CHF:538.69,CAD:322.63,AED:124.87};
@@ -33,6 +101,12 @@ async function checkViewport(page, width, url) {
     await lang.selectOption(language);
     assert.equal(await page.locator('html').getAttribute('lang'),language);
     assert.equal(await page.locator('.hero-actions a').first().innerText(),explore);
+    const registration = {kk:'Тіркелу', ru:'Регистрация', en:'Sign up'}[language];
+    const account = page.locator('#account-dialog');
+    await page.getByRole('button', {name:registration, exact:true}).click();
+    assert.equal(await account.locator('h2').textContent(),registration);
+    await page.keyboard.press('Escape');
+    await account.waitFor({state:'hidden'});
     assert.equal(await page.getByLabel(field,{exact:true}).filter({visible:true}).count(),1);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),'Horizontal overflow: '+language+' '+width);
     const selections = await page.locator('#field option').evaluateAll(options=>options.slice(1).map(o=>o.value));
@@ -170,8 +244,9 @@ async function run() {
       page.on('response', res => { if (res.status() >= 400) errors.push(res.status() + ' ' + res.url()); });
       page.on('requestfailed', req => { if (req.failure()?.errorText !== 'net::ERR_ABORTED') errors.push(req.url()); });
       await checkViewport(page, width, url);
+      await checkProfiles(page);
       assert.deepEqual(errors, []);
-      console.log('PASS '+width+'px: three languages, fields, currency conversion, calculator, saved projects, draft migration');
+      console.log('PASS '+width+'px: catalog, currencies, drafts, local registration, duplicate names, sign-in/out, separate profiles and guest data');
       await context.close();
     }
   } finally {
