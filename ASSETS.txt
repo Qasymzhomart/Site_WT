@@ -8,6 +8,4 @@ Use case: stylized-concept. Asset type: full bleed hero artwork for a premium sc
 
 assets/space.svg, assets/forest.svg, assets/favicon.svg — оригинальная векторная графика, созданная для прототипа.
 
-Manrope — Google Fonts, SIL Open Font License.
-https://fonts.google.com/specimen/Manrope
-Системный шрифт используется, если внешний источник недоступен.
+assets/plankton.webp — оптимизированная версия исходной иллюстрации для веба.

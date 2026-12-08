@@ -25,5 +25,5 @@ const server = http.createServer((req, res) => {
     stream.pipe(res);
   });
 });
-server.listen(port, '127.0.0.1', () => console.log(`Спектр: http://127.0.0.1:${port}`));
+server.listen(port, '127.0.0.1', () => console.log(`Спектр: http://127.0.0.1:${server.address().port}`));
 server.on('error', (error) => { console.error(error.code === 'EADDRINUSE' ? `Порт ${port} занят. Укажите другой через PORT.` : error.message); process.exitCode = 1; });
