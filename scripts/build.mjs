@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist');
 const files = [
-  'index.html', 'styles.css', 'app.js',
+  'index.html', 'styles.css', 'lang.js', 'catalog.js', 'app.js',
   'assets/favicon.svg', 'assets/forest.svg', 'assets/plankton.webp', 'assets/space.svg'
 ];
 await mkdir(output, { recursive: true });
