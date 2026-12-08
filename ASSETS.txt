@@ -1,11 +1,9 @@
-Спектр: источники графики
+Графика проекта «Спектр»
 
-assets/plankton.png — создано встроенным Imagegen для этого прототипа.
-Художественная визуализация; не научная микрофотография.
+assets/plankton.png — исходная художественная иллюстрация планктона, созданная для первой версии проекта. Изображение передаёт форму и свечение организмов и не является научной микрофотографией.
 
-Final prompt:
-Use case: stylized-concept. Asset type: full bleed hero artwork for a premium science crowdfunding website. Generate a cinematic, highly detailed macro photograph-like artistic visualization of luminous ocean plankton: one large intricate translucent blue diatom with delicate radial glasslike ribs, small luminous cyan and pale chartreuse microorganisms floating around it, deep ultramarine and nearly black water, faint particles and shallow depth of field. Scientific editorial photography mood, mysterious and optimistic, vivid electric cobalt blue and cyan with very subtle acid green accents, beautiful organic detail, premium art direction. Landscape 3:2 composition; the central large round diatom occupies upper middle/right, background darkens toward lower edge to allow white interface text to be overlaid by HTML. No text, no labels, no watermark, no interface, no collage, no borders. This is an artistic illustration, not a scientific microscopy record.
+assets/plankton.webp — оптимизированная копия той же иллюстрации для сайта.
 
-assets/space.svg, assets/forest.svg, assets/favicon.svg — оригинальная векторная графика, созданная для прототипа.
+assets/space.svg и assets/forest.svg — векторные иллюстрации космоса и городской флоры, созданные для проекта.
 
-assets/plankton.webp — оптимизированная версия исходной иллюстрации для веба.
+assets/favicon.svg — знак проекта.
