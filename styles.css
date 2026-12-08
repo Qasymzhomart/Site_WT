@@ -107,6 +107,20 @@ dialog{border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:
 
 .header-inner { gap: clamp(.8rem, 2vw, 2rem); }
 .header-actions { margin-left: 0; gap: .75rem; }
+.header-create .draft-pencil { display: none; }
+.account-open { padding: .7rem 1rem; white-space: nowrap; }
+.account-dialog { max-width: 30rem; }
+.account-dialog h2 { padding-inline-end: 2.8rem; overflow-wrap: anywhere; }
+#account-panel { margin-top: 1rem; }
+#account-panel input { min-width: 0; width: 100%; }
+#account-panel form { display: grid; gap: .6rem; }
+#account-panel form + form { margin-top: 1.1rem; }
+#account-panel form[hidden] + form { margin-top: 0; }
+#account-panel form label { color: var(--ink); font-size: .9375rem; font-weight: 600; }
+#account-panel input, #account-panel select { min-width: 0; width: 100%; padding: .65rem; border: 1px solid #a8b6ad; border-radius: 6px; background: white; color: var(--ink); }
+#account-panel .button { justify-self: start; }
+.account-identity { overflow-wrap: anywhere; font-weight: 700; font-size: 1.125rem; }
+#account-message { margin-top: 1rem; font-size: .9375rem; overflow-wrap: anywhere; }
 .preferences { display: flex; gap: .65rem; align-items: center; margin-left: auto; }
 .preferences label, .catalog-tools label {
   display: grid; gap: .2rem; color: #42554d; font-size: .82rem; font-weight: 600;
@@ -164,4 +178,21 @@ dialog{border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:
   .project-counter { margin-top: 0; }
   .footer-inner { flex-wrap: wrap; }
   .footer-inner p { max-width: none; margin-left: 0; }
+}
+@media (max-width: 520px) {
+  .header-actions { gap: .25rem; }
+  .header-create .draft-pencil { display: block; width: 1.1rem; height: 1.1rem; }
+  .header-create span { display: none; }
+  .header-create, .saved-toggle { padding: .45rem; min-height: 2.25rem; min-width: 2.25rem; }
+  .account-open { padding: .55rem .6rem; }
+}
+@media (max-width: 370px) {
+  .header-inner { grid-template-columns: minmax(0, 1fr) 2.25rem 2.25rem; }
+  .header-inner > .brand { grid-area: 1 / 1; }
+  .header-actions { display: contents; }
+  .account-open { grid-area: 1 / 2 / 2 / 4; justify-self: end; }
+  .preferences { grid-area: 2 / 1; grid-template-columns: 1.25fr 1fr; gap: .3rem; }
+  .preferences label { display: grid; gap: .12rem; }
+  .saved-toggle { grid-area: 2 / 2; align-self: end; }
+  .header-create { grid-area: 2 / 3; align-self: end; }
 }

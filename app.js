@@ -21,8 +21,21 @@ const storedLanguage = read('language', 'kk');
 const storedCurrency = read('currency', 'KZT');
 let language = Object.hasOwn(locales, storedLanguage) ? storedLanguage : 'kk';
 let currency = currencyCodes.includes(storedCurrency) ? storedCurrency : 'KZT';
-const storedFavorites = read('favorites', []);
-const favorites = new Set(Array.isArray(storedFavorites) ? storedFavorites.filter(id => projectById.has(id)) : []);
+const profilePrefix = 'profile-name:';
+const activeTabKey = 'spektr:active-profile';
+function tabProfile() {
+  try {
+    const id = sessionStorage.getItem(activeTabKey);
+    return id && typeof read(profilePrefix + id, null) === 'string' ? id : null;
+  } catch { return null; }
+}
+let activeProfile = tabProfile();
+function personalKey(name) { return activeProfile ? 'profile-data:' + activeProfile + ':' + name : name; }
+function readFavorites() {
+  const items = read(personalKey('favorites'), []);
+  return new Set(Array.isArray(items) ? items.filter(id => projectById.has(id)) : []);
+}
+let favorites = readFavorites();
 let featureId = 'ocean';
 let onlySaved = false;
 let toastTimer;
@@ -106,6 +119,7 @@ function localize() {
   addOptions($('#field'), [['all', t('all')], ...fieldOptions], field);
   addOptions(fields.category, [...fieldOptions, ['other', t('other')]], fields.category.value || 'biology');
   updateCurrencyOptions(fields.currency, fields.currency.value || currency, true);
+  renderAccount();
   selectFeature(featureId);
   renderProjects();
 }
@@ -217,7 +231,7 @@ function setGoalLimits(code) {
   fields.goal.max = inputValue(convertMinor(100000000, 'RUB', code), code);
 }
 function openDraft() {
-  const data = read('draft', null);
+  const data = read(personalKey('draft'), null);
   form.reset();
   // Version 0.2 stored goals in rubles without a currency field.
   const code = data ? (currencyCodes.includes(data.currency) ? data.currency : 'RUB') : currency;
@@ -247,7 +261,7 @@ form.addEventListener('submit', e => {
   let message;
   if (data.title.length < 5 || data.description.length < 20) message = t('draftError');
   else if (!fields.goal.validity.valid) message = t('goalError',{min:formatMinor(1,data.currency),max:moneyLimit(data.currency)});
-  else if (!save('draft',data)) message = t('storageError');
+  else if (!save(personalKey('draft'),data)) message = t('storageError');
   if (message) { error.textContent = message; error.hidden = false; return; }
   $('#draft-dialog').close();
   notice(t('savedDraft'));
@@ -262,7 +276,7 @@ document.addEventListener('click', e => {
   if (favorite) {
     const id = favorite.dataset.favorite;
     if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
-    if (!save('favorites',[...favorites])) notice(t('temporary'));
+    if (!save(personalKey('favorites'),[...favorites])) notice(t('temporary'));
     renderProjects();
     (document.querySelector(`[data-favorite="${id}"]`) || $('#saved-toggle')).focus({preventScroll:true});
     return;
@@ -296,6 +310,105 @@ $('#saved-toggle').addEventListener('click',() => {
 });
 $('#reset-saved').addEventListener('click',resetFilters);
 $('#reset-filters').addEventListener('click',resetFilters);
+function storedProfiles() {
+  const list = [];
+  const prefix = 'spektr:' + profilePrefix;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key?.startsWith(prefix)) continue;
+      const id = key.slice(prefix.length);
+      const name = read(profilePrefix + id, null);
+      if (id && typeof name === 'string') list.push([id, name]);
+    }
+  } catch { return []; }
+  return list.sort((a,b) => a[1].localeCompare(b[1], locales[language]));
+}
+function renderAccount() {
+  const list = storedProfiles();
+  const current = list.find(([id]) => id === activeProfile);
+  const key = current ? 'profile' : list.length ? 'signIn' : 'register';
+  const label = $('#account-open span');
+  label.dataset.i18n = key;
+  label.textContent = $('#account-title').textContent = t(key);
+  $('#account-guest').hidden = Boolean(current);
+  $('#account-current').hidden = !current;
+  $('#profile-identity').textContent = current?.[1] || '';
+  $('#profile-select').hidden = !list.length;
+  const select = $('#profile-list');
+  const previous = list.some(([id]) => id === select.value) ? select.value : list[0]?.[0];
+  addOptions(select, list, previous || '');
+}
+function accountMessage(key) {
+  const el = $('#account-message');
+  el.textContent = key ? t(key) : '';
+  el.hidden = !key;
+}
+function switchProfile(id) {
+  activeProfile = id;
+  try {
+    if (id) sessionStorage.setItem(activeTabKey, id);
+    else sessionStorage.removeItem(activeTabKey);
+  } catch { /* In restricted browsers the selection lasts for this page. */ }
+  favorites = readFavorites();
+  onlySaved = false;
+  form.reset();
+  $('#profile-create').reset();
+  renderAccount();
+  renderProjects();
+  $('#account-title').focus();
+}
+$('#profile-create').addEventListener('submit', e => {
+  e.preventDefault();
+  const input = $('#profile-name');
+  const name = input.value.normalize('NFKC').trim().replace(/\s+/gu,' ');
+  const length = Array.from(name).length;
+  if (length < 2 || length > 40 || /\p{Cc}/u.test(name)) {
+    accountMessage('nameError'); input.focus(); return;
+  }
+  const id = name.toLowerCase();
+  if (read(profilePrefix + id, null) !== null) {
+    renderAccount();
+    $('#profile-list').value = id;
+    accountMessage('duplicateProfile'); input.focus(); return;
+  }
+  if (!save(profilePrefix + id, name)) { accountMessage('profileStorageError'); return; }
+  switchProfile(id);
+  accountMessage('profileCreated');
+});
+$('#profile-select').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = $('#profile-list').value;
+  if (typeof read(profilePrefix + id, null) !== 'string') {
+    renderAccount(); accountMessage('profileMissing'); return;
+  }
+  switchProfile(id);
+  accountMessage();
+});
+$('#profile-logout').addEventListener('click', () => {
+  switchProfile(null);
+  accountMessage('signedOut');
+});
+window.addEventListener('storage', e => {
+  if (e.storageArea !== localStorage) return;
+  if (!e.key || e.key === 'spektr:' + personalKey('favorites')) {
+    favorites = readFavorites();
+    renderProjects();
+  }
+  if (!e.key || e.key.startsWith('spektr:' + profilePrefix)) {
+    if (activeProfile && !read(profilePrefix + activeProfile, null)) {
+      if ($('#draft-dialog').open) $('#draft-dialog').close();
+      switchProfile(null);
+    } else renderAccount();
+  }
+});
+$('#account-open').addEventListener('click', () => {
+  accountMessage();
+  renderAccount();
+  $('#account-dialog').showModal();
+  if (!activeProfile) ($('#profile-select').hidden ? $('#profile-name') : $('#profile-list')).focus();
+  document.body.classList.add('modal-open');
+});
 $('#language').addEventListener('change', () => {
   language = $('#language').value;
   save('language',language);
